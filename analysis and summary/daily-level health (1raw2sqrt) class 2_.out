@@ -1,0 +1,307 @@
+Mplus VERSION 8.4
+MUTHEN & MUTHEN
+06/15/2022   3:22 PM
+
+INPUT INSTRUCTIONS
+
+  data:
+  file is "calculation.csv";
+  variable:
+  names are id KG Class Age Gender
+  EducationMother EducationFather JobMother JobFather
+  SleepTotalTime SleepQuality SportTotalTime ScreenTotalTime
+  ER1 ER2 Day Weekend
+  sqrtSPORT lg10SPORT sqrtSCREEN lg10SCREEN
+  ER1_lag1 ER2_lag1
+  ;
+  missing are all (-999);
+  usevariables = SleepTotalTime sqrtSPORT sqrtSCREEN;
+  cluster = id;
+  class = c(2);
+  analysis:
+  type = complex mixture;
+  optseed=70118;
+
+  output:tech11; tech14;
+
+
+
+*** WARNING in VARIABLE command
+  Note that only the first 8 characters of variable names are used in the output.
+  Shorten variable names to avoid any confusion.
+*** WARNING in MODEL command
+  All variables are uncorrelated with all other variables within class.
+  Check that this is what is intended.
+*** WARNING in OUTPUT command
+  TECH14 option is not available for TYPE=MIXTURE COMPLEX.
+  Request for TECH14 is ignored.
+   3 WARNING(S) FOUND IN THE INPUT INSTRUCTIONS
+
+
+
+
+SUMMARY OF ANALYSIS
+
+Number of groups                                                 1
+Number of observations                                        3425
+
+Number of dependent variables                                    3
+Number of independent variables                                  0
+Number of continuous latent variables                            0
+Number of categorical latent variables                           1
+
+Observed dependent variables
+
+  Continuous
+   SLEEPTOTAL  SQRTSPORT   SQRTSCREEN
+
+Categorical latent variables
+   C
+
+Variables with special functions
+
+  Cluster variable      ID
+
+Estimator                                                      MLR
+Information matrix                                        OBSERVED
+Optimization Specifications for the Quasi-Newton Algorithm for
+Continuous Outcomes
+  Maximum number of iterations                                 100
+  Convergence criterion                                  0.100D-05
+Optimization Specifications for the EM Algorithm
+  Maximum number of iterations                                 500
+  Convergence criteria
+    Loglikelihood change                                 0.100D-06
+    Relative loglikelihood change                        0.100D-06
+    Derivative                                           0.100D-05
+Optimization Specifications for the M step of the EM Algorithm for
+Categorical Latent variables
+  Number of M step iterations                                    1
+  M step convergence criterion                           0.100D-05
+  Basis for M step termination                           ITERATION
+Optimization Specifications for the M step of the EM Algorithm for
+Censored, Binary or Ordered Categorical (Ordinal), Unordered
+Categorical (Nominal) and Count Outcomes
+  Number of M step iterations                                    1
+  M step convergence criterion                           0.100D-05
+  Basis for M step termination                           ITERATION
+  Maximum value for logit thresholds                            15
+  Minimum value for logit thresholds                           -15
+  Minimum expected cell size for chi-square              0.100D-01
+Maximum number of iterations for H1                           2000
+Convergence criterion for H1                             0.100D-03
+Optimization algorithm                                         EMA
+Random Starts Specifications
+  Random seed for analysis                                   70118
+
+Input data file(s)
+  calculation.csv
+Input data format  FREE
+
+
+SUMMARY OF DATA
+
+     Number of missing data patterns             2
+     Number of y missing data patterns           2
+     Number of u missing data patterns           0
+     Number of clusters                        275
+
+
+
+COVARIANCE COVERAGE OF DATA
+
+Minimum covariance coverage value   0.100
+
+
+     PROPORTION OF DATA PRESENT FOR Y
+
+
+           Covariance Coverage
+              SLEEPTOT      SQRTSPOR      SQRTSCRE
+              ________      ________      ________
+ SLEEPTOT       0.999
+ SQRTSPOR       0.999         1.000
+ SQRTSCRE       0.999         1.000         1.000
+
+
+
+UNIVARIATE SAMPLE STATISTICS
+
+
+     UNIVARIATE HIGHER-ORDER MOMENT DESCRIPTIVE STATISTICS
+
+         Variable/         Mean/     Skewness/   Minimum/ % with                Percentiles
+        Sample Size      Variance    Kurtosis    Maximum  Min/Max      20%/60%    40%/80%    Median
+
+     SLEEPTOTALTIME        9.533       0.875       6.250    0.03%       8.833      9.250      9.500
+            3421.000       0.712       2.303      15.000    0.03%       9.667     10.083
+     SQRTSPORT             1.017      -0.024       0.000   11.74%       0.710      1.000      1.000
+            3425.000       0.299       0.016       2.450    1.17%       1.080      1.410
+     SQRTSCREEN            0.669      -0.052       0.000   22.25%       0.000      0.580      0.710
+            3425.000       0.199      -0.635       1.730    1.55%       0.710      1.000
+
+
+THE MODEL ESTIMATION TERMINATED NORMALLY
+
+
+
+MODEL FIT INFORMATION
+
+Number of Free Parameters                       10
+
+Loglikelihood
+
+          H0 Value                       -9005.226
+          H0 Scaling Correction Factor      4.1453
+            for MLR
+
+Information Criteria
+
+          Akaike (AIC)                   18030.452
+          Bayesian (BIC)                 18091.840
+          Sample-Size Adjusted BIC       18060.066
+            (n* = (n + 2) / 24)
+
+
+
+FINAL CLASS COUNTS AND PROPORTIONS FOR THE LATENT CLASSES
+BASED ON THE ESTIMATED MODEL
+
+    Latent
+   Classes
+
+       1       3042.85194          0.88842
+       2        382.14806          0.11158
+
+
+FINAL CLASS COUNTS AND PROPORTIONS FOR THE LATENT CLASSES
+BASED ON ESTIMATED POSTERIOR PROBABILITIES
+
+    Latent
+   Classes
+
+       1       3042.85194          0.88842
+       2        382.14806          0.11158
+
+
+FINAL CLASS COUNTS AND PROPORTIONS FOR THE LATENT CLASSES
+BASED ON THEIR MOST LIKELY LATENT CLASS MEMBERSHIP
+
+Class Counts and Proportions
+
+    Latent
+   Classes
+
+       1             3112          0.90861
+       2              313          0.09139
+
+
+CLASSIFICATION QUALITY
+
+     Entropy                         0.789
+
+
+Classification Probabilities for the Most Likely Latent Class Membership (Column)
+by Latent Class (Row)
+
+           1        2
+
+    1   0.979    0.021
+    2   0.350    0.650
+
+
+Logits for the Classification Probabilities for the Most Likely Latent Class Membership (Column)
+by Latent Class (Row)
+
+              1        2
+
+    1      3.829    0.000
+    2     -0.618    0.000
+
+
+MODEL RESULTS
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+Latent Class 1
+
+ Means
+    SLEEPTOTAL         9.353      0.045    206.794      0.000
+    SQRTSPORT          0.975      0.028     35.250      0.000
+    SQRTSCREEN         0.658      0.021     31.562      0.000
+
+ Variances
+    SLEEPTOTAL         0.454      0.031     14.521      0.000
+    SQRTSPORT          0.285      0.016     18.350      0.000
+    SQRTSCREEN         0.199      0.010     20.718      0.000
+
+Latent Class 2
+
+ Means
+    SLEEPTOTAL        10.967      0.236     46.441      0.000
+    SQRTSPORT          1.351      0.066     20.465      0.000
+    SQRTSCREEN         0.757      0.050     15.189      0.000
+
+ Variances
+    SLEEPTOTAL         0.454      0.031     14.521      0.000
+    SQRTSPORT          0.285      0.016     18.350      0.000
+    SQRTSCREEN         0.199      0.010     20.718      0.000
+
+Categorical Latent Variables
+
+ Means
+    C#1                2.075      0.358      5.792      0.000
+
+
+QUALITY OF NUMERICAL RESULTS
+
+     Condition Number for the Information Matrix              0.436E-03
+       (ratio of smallest to largest eigenvalue)
+
+
+TECHNICAL 11 OUTPUT
+
+     Random Starts Specifications for the k-1 Class Analysis Model
+        Number of initial stage random starts                  20
+        Number of final stage optimizations                     4
+
+
+
+     VUONG-LO-MENDELL-RUBIN LIKELIHOOD RATIO TEST FOR 1 (H0) VERSUS 2 CLASSES
+
+          H0 Loglikelihood Value                        -9167.699
+          2 Times the Loglikelihood Difference            324.946
+          Difference in the Number of Parameters                4
+          Mean                                             95.878
+          Standard Deviation                              123.920
+          P-Value                                          0.0557
+
+     LO-MENDELL-RUBIN ADJUSTED LRT TEST
+
+          Value                                           315.262
+          P-Value                                          0.0597
+
+
+DIAGRAM INFORMATION
+
+  Mplus diagrams are currently not available for Mixture analysis.
+  No diagram output was produced.
+
+
+     Beginning Time:  15:22:11
+        Ending Time:  15:22:12
+       Elapsed Time:  00:00:01
+
+
+
+MUTHEN & MUTHEN
+3463 Stoner Ave.
+Los Angeles, CA  90066
+
+Tel: (310) 391-9971
+Fax: (310) 391-8971
+Web: www.StatModel.com
+Support: Support@StatModel.com
+
+Copyright (c) 1998-2019 Muthen & Muthen

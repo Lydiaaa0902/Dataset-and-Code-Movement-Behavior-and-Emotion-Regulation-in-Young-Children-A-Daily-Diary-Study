@@ -1,0 +1,468 @@
+Mplus VERSION 8.4
+MUTHEN & MUTHEN
+06/18/2022   1:39 PM
+
+INPUT INSTRUCTIONS
+
+  data:
+  file is "BCHweight.csv";
+  variable:
+  names are sleep sport screen
+  age gender medu fedu mjob fjob
+  er1 er2 er1_lag1 er2_lag1
+  w1 w2 w3 w4 ID;
+  missing = *;
+  cluster=ID;
+  usevariables are
+  age gender medu fedu
+  w1 w2 w3 w4
+  pedu
+  ;
+  class=c(4);
+  Training=w1-w4(bch);
+
+  define:
+  Pedu=(medu+fedu)/2;
+
+  analysis:
+  type=complex mixture;
+  starts=0;
+  estimator=mlr;
+
+  Model:
+  %overall%
+  c on age;
+
+
+
+*** WARNING in MODEL command
+  Variable is uncorrelated with all other variables within class:  GENDER
+*** WARNING in MODEL command
+  Variable is uncorrelated with all other variables within class:  MEDU
+*** WARNING in MODEL command
+  Variable is uncorrelated with all other variables within class:  FEDU
+*** WARNING in MODEL command
+  Variable is uncorrelated with all other variables within class:  PEDU
+*** WARNING in MODEL command
+  At least one variable is uncorrelated with all other variables within class.
+  Check that this is what is intended.
+*** WARNING
+  Data set contains cases with missing on all variables.
+  These cases were not included in the analysis.
+  Number of cases with missing on all variables:  71
+   6 WARNING(S) FOUND IN THE INPUT INSTRUCTIONS
+
+
+
+
+SUMMARY OF ANALYSIS
+
+Number of groups                                                 1
+Number of observations                                        3354
+
+Number of dependent variables                                    4
+Number of independent variables                                  1
+Number of continuous latent variables                            0
+Number of categorical latent variables                           1
+
+Observed dependent variables
+
+  Continuous
+   GENDER      MEDU        FEDU        PEDU
+
+Observed independent variables
+   AGE
+
+Categorical latent variables
+   C
+
+Variables with special functions
+
+  Cluster variable      ID
+
+  Training variables (BCH)
+   W1          W2          W3          W4
+
+
+Estimator                                                      MLR
+Information matrix                                        OBSERVED
+Optimization Specifications for the Quasi-Newton Algorithm for
+Continuous Outcomes
+  Maximum number of iterations                                 100
+  Convergence criterion                                  0.100D-05
+Optimization Specifications for the EM Algorithm
+  Maximum number of iterations                                 500
+  Convergence criteria
+    Loglikelihood change                                 0.100D-06
+    Relative loglikelihood change                        0.100D-06
+    Derivative                                           0.100D-05
+Optimization Specifications for the M step of the EM Algorithm for
+Categorical Latent variables
+  Number of M step iterations                                    1
+  M step convergence criterion                           0.100D-05
+  Basis for M step termination                           ITERATION
+Optimization Specifications for the M step of the EM Algorithm for
+Censored, Binary or Ordered Categorical (Ordinal), Unordered
+Categorical (Nominal) and Count Outcomes
+  Number of M step iterations                                    1
+  M step convergence criterion                           0.100D-05
+  Basis for M step termination                           ITERATION
+  Maximum value for logit thresholds                            15
+  Minimum value for logit thresholds                           -15
+  Minimum expected cell size for chi-square              0.100D-01
+Maximum number of iterations for H1                           2000
+Convergence criterion for H1                             0.100D-03
+Optimization algorithm                                         EMA
+
+Input data file(s)
+  BCHweight.csv
+Input data format  FREE
+
+
+SUMMARY OF DATA
+
+     Number of missing data patterns             1
+     Number of y missing data patterns           1
+     Number of u missing data patterns           0
+     Number of clusters                        263
+
+
+
+COVARIANCE COVERAGE OF DATA
+
+Minimum covariance coverage value   0.100
+
+
+     PROPORTION OF DATA PRESENT FOR Y
+
+
+           Covariance Coverage
+              GENDER        MEDU          FEDU          PEDU          AGE
+              ________      ________      ________      ________      ________
+ GENDER         1.000
+ MEDU           1.000         1.000
+ FEDU           1.000         1.000         1.000
+ PEDU           1.000         1.000         1.000         1.000
+ AGE            1.000         1.000         1.000         1.000         1.000
+
+
+
+UNIVARIATE SAMPLE STATISTICS
+
+
+     UNIVARIATE HIGHER-ORDER MOMENT DESCRIPTIVE STATISTICS
+
+         Variable/         Mean/     Skewness/   Minimum/ % with                Percentiles
+        Sample Size      Variance    Kurtosis    Maximum  Min/Max      20%/60%    40%/80%    Median
+
+     GENDER                1.447       0.213       1.000   55.31%       1.000      1.000      1.000
+            3354.000       0.247      -1.954       2.000   44.69%       2.000      2.000
+     MEDU                  3.831      -1.044       2.000    4.80%       4.000      4.000      4.000
+            3354.000       0.390       1.963       5.000    7.69%       4.000      4.000
+     FEDU                  3.825      -1.053       2.000    5.31%       3.000      4.000      4.000
+            3354.000       0.408       1.858       5.000    7.84%       4.000      4.000
+     PEDU                  3.828      -1.219       2.000    3.28%       3.500      4.000      4.000
+            3354.000       0.316       2.622       5.000    3.55%       4.000      4.000
+     AGE                  56.835       0.084      37.000    0.36%      48.000     53.000     56.000
+            3354.000     101.948      -0.998      83.000    0.24%      60.000     67.000
+
+
+THE MODEL ESTIMATION TERMINATED NORMALLY
+
+
+
+MODEL FIT INFORMATION
+
+Number of Free Parameters                       26
+
+Loglikelihood
+
+          H0 Value                      -15806.833
+          H0 Scaling Correction Factor      9.8747
+            for MLR
+
+Information Criteria
+
+          Akaike (AIC)                   31665.667
+          Bayesian (BIC)                 31824.732
+          Sample-Size Adjusted BIC       31742.119
+            (n* = (n + 2) / 24)
+
+
+
+FINAL CLASS COUNTS AND PROPORTIONS FOR THE LATENT CLASSES
+BASED ON THE ESTIMATED MODEL
+
+    Latent
+   Classes
+
+       1       1387.69000          0.41374
+       2        895.09000          0.26687
+       3        774.51200          0.23092
+       4        296.70800          0.08846
+
+
+FINAL CLASS COUNTS AND PROPORTIONS FOR THE LATENT CLASSES
+BASED ON ESTIMATED POSTERIOR PROBABILITIES
+
+    Latent
+   Classes
+
+       1       1387.69000          0.41374
+       2        895.09000          0.26687
+       3        774.51200          0.23092
+       4        296.70800          0.08846
+
+
+FINAL CLASS COUNTS AND PROPORTIONS FOR THE LATENT CLASSES
+BASED ON THEIR MOST LIKELY LATENT CLASS MEMBERSHIP
+
+Class Counts and Proportions
+
+    Latent
+   Classes
+
+       1             1422          0.42397
+       2              870          0.25939
+       3              778          0.23196
+       4              284          0.08468
+
+
+Classification Probabilities for the Most Likely Latent Class Membership (Column)
+by Latent Class (Row)
+
+           1        2        3        4
+
+    1   1.041    -.041    -.001    0.001
+    2   -.021    1.040    0.000    -.019
+    3   -.006    0.000    1.006    0.000
+    4   0.000    -.012    0.000    1.012
+
+
+Logits for the Classification Probabilities for the Most Likely Latent Class Membership (Column)
+by Latent Class (Row)
+
+              1        2        3        4
+
+    1      7.148   -6.708   -6.708    0.000
+    2      0.000   13.855    0.000    0.000
+    3      0.000    0.000   13.821    0.000
+    4    -13.827  -13.827  -13.827    0.000
+
+
+MODEL RESULTS
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+Latent Class 1
+
+ Means
+    GENDER             1.473      0.041     35.863      0.000
+    MEDU               3.932      0.049     79.714      0.000
+    FEDU               3.849      0.051     75.615      0.000
+    PEDU               3.891      0.044     88.940      0.000
+
+ Variances
+    GENDER             0.246      0.004     69.354      0.000
+    MEDU               0.381      0.048      8.016      0.000
+    FEDU               0.397      0.048      8.312      0.000
+    PEDU               0.309      0.041      7.514      0.000
+
+Latent Class 2
+
+ Means
+    GENDER             1.433      0.045     31.657      0.000
+    MEDU               3.753      0.071     53.130      0.000
+    FEDU               3.777      0.068     55.335      0.000
+    PEDU               3.765      0.064     59.061      0.000
+
+ Variances
+    GENDER             0.246      0.004     69.354      0.000
+    MEDU               0.381      0.048      8.016      0.000
+    FEDU               0.397      0.048      8.312      0.000
+    PEDU               0.309      0.041      7.514      0.000
+
+Latent Class 3
+
+ Means
+    GENDER             1.447      0.047     30.484      0.000
+    MEDU               3.813      0.050     76.434      0.000
+    FEDU               3.939      0.056     70.197      0.000
+    PEDU               3.876      0.046     83.692      0.000
+
+ Variances
+    GENDER             0.246      0.004     69.354      0.000
+    MEDU               0.381      0.048      8.016      0.000
+    FEDU               0.397      0.048      8.312      0.000
+    PEDU               0.309      0.041      7.514      0.000
+
+Latent Class 4
+
+ Means
+    GENDER             1.369      0.070     19.530      0.000
+    MEDU               3.647      0.124     29.498      0.000
+    FEDU               3.554      0.126     28.316      0.000
+    PEDU               3.600      0.116     31.020      0.000
+
+ Variances
+    GENDER             0.246      0.004     69.354      0.000
+    MEDU               0.381      0.048      8.016      0.000
+    FEDU               0.397      0.048      8.312      0.000
+    PEDU               0.309      0.041      7.514      0.000
+
+Categorical Latent Variables
+
+ C#1        ON
+    AGE                0.016      0.015      1.065      0.287
+
+ C#2        ON
+    AGE                0.008      0.014      0.545      0.586
+
+ C#3        ON
+    AGE                0.014      0.015      0.934      0.350
+
+ Intercepts
+    C#1                0.634      0.872      0.727      0.467
+    C#2                0.682      0.795      0.857      0.391
+    C#3                0.156      0.879      0.178      0.859
+
+
+LOGISTIC REGRESSION ODDS RATIO RESULTS
+
+                                         (Est. - 1) Two-Tailed
+                    Estimate       S.E.     / S.E.    P-Value
+
+Categorical Latent Variables
+
+ C#1      ON
+    AGE                1.016      0.015      1.057      0.291
+
+ C#2      ON
+    AGE                1.008      0.014      0.543      0.587
+
+ C#3      ON
+    AGE                1.014      0.015      0.927      0.354
+
+
+ALTERNATIVE PARAMETERIZATIONS FOR THE CATEGORICAL LATENT VARIABLE REGRESSION
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+Parameterization using Reference Class 1
+
+ C#2      ON
+    AGE               -0.009      0.011     -0.799      0.424
+
+ C#3      ON
+    AGE               -0.002      0.009     -0.194      0.846
+
+ C#4      ON
+    AGE               -0.016      0.015     -1.065      0.287
+
+ Intercepts
+    C#2                0.048      0.637      0.075      0.940
+    C#3               -0.478      0.555     -0.861      0.389
+    C#4               -0.634      0.872     -0.727      0.467
+
+Parameterization using Reference Class 2
+
+ C#1      ON
+    AGE                0.009      0.011      0.799      0.424
+
+ C#3      ON
+    AGE                0.007      0.011      0.606      0.545
+
+ C#4      ON
+    AGE               -0.008      0.014     -0.545      0.586
+
+ Intercepts
+    C#1               -0.048      0.637     -0.075      0.940
+    C#3               -0.525      0.656     -0.801      0.423
+    C#4               -0.682      0.795     -0.857      0.391
+
+Parameterization using Reference Class 3
+
+ C#1      ON
+    AGE                0.002      0.009      0.194      0.846
+
+ C#2      ON
+    AGE               -0.007      0.011     -0.606      0.545
+
+ C#4      ON
+    AGE               -0.014      0.015     -0.934      0.350
+
+ Intercepts
+    C#1                0.478      0.555      0.861      0.389
+    C#2                0.525      0.656      0.801      0.423
+    C#4               -0.156      0.879     -0.178      0.859
+
+
+ODDS RATIO FOR THE ALTERNATIVE PARAMETERIZATIONS FOR THE CATEGORICAL LATENT VARIABLE REGRESSION
+
+                                         (Est. - 1) Two-Tailed
+                    Estimate       S.E.     / S.E.    P-Value
+
+Parameterization using Reference Class 1
+
+ C#2      ON
+    AGE                0.991      0.011     -0.802      0.422
+
+ C#3      ON
+    AGE                0.998      0.009     -0.195      0.846
+
+ C#4      ON
+    AGE                0.984      0.015     -1.074      0.283
+
+Parameterization using Reference Class 2
+
+ C#1      ON
+    AGE                1.009      0.011      0.796      0.426
+
+ C#3      ON
+    AGE                1.007      0.011      0.604      0.546
+
+ C#4      ON
+    AGE                0.992      0.014     -0.547      0.585
+
+Parameterization using Reference Class 3
+
+ C#1      ON
+    AGE                1.002      0.010      0.194      0.846
+
+ C#2      ON
+    AGE                0.993      0.011     -0.608      0.543
+
+ C#4      ON
+    AGE                0.986      0.015     -0.941      0.347
+
+
+QUALITY OF NUMERICAL RESULTS
+
+     Condition Number for the Information Matrix              0.765E-06
+       (ratio of smallest to largest eigenvalue)
+
+
+DIAGRAM INFORMATION
+
+  Mplus diagrams are currently not available for Mixture analysis.
+  No diagram output was produced.
+
+
+     Beginning Time:  13:39:51
+        Ending Time:  13:39:51
+       Elapsed Time:  00:00:00
+
+
+
+MUTHEN & MUTHEN
+3463 Stoner Ave.
+Los Angeles, CA  90066
+
+Tel: (310) 391-9971
+Fax: (310) 391-8971
+Web: www.StatModel.com
+Support: Support@StatModel.com
+
+Copyright (c) 1998-2019 Muthen & Muthen

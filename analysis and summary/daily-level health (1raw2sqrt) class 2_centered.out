@@ -1,0 +1,362 @@
+Mplus VERSION 8.4
+MUTHEN & MUTHEN
+06/15/2022   3:36 PM
+
+INPUT INSTRUCTIONS
+
+  data:
+  file is "calculation.csv";
+  variable:
+  names are id KG Class Age Gender
+  EducationMother EducationFather JobMother JobFather
+  SleepTotalTime SleepQuality SportTotalTime ScreenTotalTime
+  ER1 ER2 Day Weekend
+  sqrtSPORT lg10SPORT sqrtSCREEN lg10SCREEN
+  ER1_lag1 ER2_lag1
+  ;
+  missing are all (-999);
+  usevariables = cSleep cSport cScreen;
+  cluster = id;
+  class = c(2);
+
+  define:
+  cSleep=SleepTotalTime-9.533;
+  cSport=sqrtSPORT-1.017;
+  cScreen=sqrtSCREEN-0.669;
+
+  analysis:
+  type = complex mixture;
+  starts = 500 100;
+  lrtstarts 500 100 500 100;
+  lrtbootstrap = 100;
+  processors = 4;
+
+  output:tech11; tech14;
+
+
+
+*** WARNING in MODEL command
+  All variables are uncorrelated with all other variables within class.
+  Check that this is what is intended.
+*** WARNING in OUTPUT command
+  TECH14 option is not available for TYPE=MIXTURE COMPLEX.
+  Request for TECH14 is ignored.
+   2 WARNING(S) FOUND IN THE INPUT INSTRUCTIONS
+
+
+
+
+SUMMARY OF ANALYSIS
+
+Number of groups                                                 1
+Number of observations                                        3425
+
+Number of dependent variables                                    3
+Number of independent variables                                  0
+Number of continuous latent variables                            0
+Number of categorical latent variables                           1
+
+Observed dependent variables
+
+  Continuous
+   CSLEEP      CSPORT      CSCREEN
+
+Categorical latent variables
+   C
+
+Variables with special functions
+
+  Cluster variable      ID
+
+Estimator                                                      MLR
+Information matrix                                        OBSERVED
+Optimization Specifications for the Quasi-Newton Algorithm for
+Continuous Outcomes
+  Maximum number of iterations                                 100
+  Convergence criterion                                  0.100D-05
+Optimization Specifications for the EM Algorithm
+  Maximum number of iterations                                 500
+  Convergence criteria
+    Loglikelihood change                                 0.100D-06
+    Relative loglikelihood change                        0.100D-06
+    Derivative                                           0.100D-05
+Optimization Specifications for the M step of the EM Algorithm for
+Categorical Latent variables
+  Number of M step iterations                                    1
+  M step convergence criterion                           0.100D-05
+  Basis for M step termination                           ITERATION
+Optimization Specifications for the M step of the EM Algorithm for
+Censored, Binary or Ordered Categorical (Ordinal), Unordered
+Categorical (Nominal) and Count Outcomes
+  Number of M step iterations                                    1
+  M step convergence criterion                           0.100D-05
+  Basis for M step termination                           ITERATION
+  Maximum value for logit thresholds                            15
+  Minimum value for logit thresholds                           -15
+  Minimum expected cell size for chi-square              0.100D-01
+Maximum number of iterations for H1                           2000
+Convergence criterion for H1                             0.100D-03
+Optimization algorithm                                         EMA
+Random Starts Specifications
+  Number of initial stage random starts                        500
+  Number of final stage optimizations                          100
+  Number of initial stage iterations                            10
+  Initial stage convergence criterion                    0.100D+01
+  Random starts scale                                    0.500D+01
+  Random seed for generating random starts                       0
+
+Input data file(s)
+  calculation.csv
+Input data format  FREE
+
+
+SUMMARY OF DATA
+
+     Number of missing data patterns             2
+     Number of y missing data patterns           2
+     Number of u missing data patterns           0
+     Number of clusters                        275
+
+
+
+COVARIANCE COVERAGE OF DATA
+
+Minimum covariance coverage value   0.100
+
+
+     PROPORTION OF DATA PRESENT FOR Y
+
+
+           Covariance Coverage
+              CSLEEP        CSPORT        CSCREEN
+              ________      ________      ________
+ CSLEEP         0.999
+ CSPORT         0.999         1.000
+ CSCREEN        0.999         1.000         1.000
+
+
+
+UNIVARIATE SAMPLE STATISTICS
+
+
+     UNIVARIATE HIGHER-ORDER MOMENT DESCRIPTIVE STATISTICS
+
+         Variable/         Mean/     Skewness/   Minimum/ % with                Percentiles
+        Sample Size      Variance    Kurtosis    Maximum  Min/Max      20%/60%    40%/80%    Median
+
+     CSLEEP                0.000       0.875      -3.283    0.03%      -0.700     -0.283     -0.033
+            3421.000       0.712       2.303       5.467    0.03%       0.134      0.550
+     CSPORT                0.000      -0.024      -1.017   11.74%      -0.307     -0.017     -0.017
+            3425.000       0.299       0.016       1.433    1.17%       0.063      0.393
+     CSCREEN               0.000      -0.052      -0.669   22.25%      -0.669     -0.089      0.041
+            3425.000       0.199      -0.635       1.061    1.55%       0.041      0.331
+
+RANDOM STARTS RESULTS RANKED FROM THE BEST TO THE WORST LOGLIKELIHOOD VALUES
+
+Final stage loglikelihood values at local maxima, seeds, and initial stage start numbers:
+
+           -9005.226  170954           86
+           -9005.226  70118            104
+           -9005.226  190339           102
+           -9005.226  68850            462
+           -9005.226  118421           139
+           -9005.226  772131           407
+           -9005.226  404426           344
+           -9005.226  777045           377
+           -9005.226  488125           368
+           -9005.226  715561           125
+           -9005.226  417035           149
+           -9005.226  55115            408
+           -9005.226  569131           26
+           -9005.226  485483           498
+           -9005.226  714997           399
+           -9005.226  85734            411
+           -9005.226  562716           300
+           -9005.226  100874           108
+           -9005.226  360419           356
+           -9005.226  505879           424
+           -9005.226  34346            330
+           -9005.226  824126           287
+           -9005.226  972430           491
+           -9005.226  456213           160
+           -9005.226  997222           229
+           -9005.226  512836           289
+           -9005.226  137377           397
+           -9005.226  801717           364
+           -9005.226  76451            211
+           -9005.226  12477            155
+           -9005.226  252949           487
+           -9005.226  220454           288
+           -9005.226  848890           95
+           -9005.226  165853           105
+           -9005.226  46437            153
+           -9005.226  49221            254
+           -9005.226  717754           180
+           -9005.226  694303           282
+           -9005.226  714455           476
+           -9005.226  195763           358
+           -9005.226  637345           19
+           -9005.226  957392           79
+           -9005.226  509733           130
+           -9005.226  595153           230
+           -9005.226  945065           255
+           -9005.226  741888           138
+           -9005.226  366533           484
+           -9005.226  781190           219
+           -9005.226  752769           253
+           -9005.226  376411           473
+           -9005.226  107446           12
+           -9005.226  292884           103
+           -9005.226  573096           20
+           -9005.226  802682           419
+           -9005.226  170118           238
+           -9005.226  836066           372
+           -9005.226  226322           478
+           -9005.226  68985            17
+           -9005.226  667250           318
+           -9005.226  105435           265
+           -9005.226  951709           348
+           -9005.226  791396           243
+           -9005.226  821011           161
+           -9005.226  520177           262
+           -9005.226  903420           5
+           -9005.226  123985           248
+           -9005.226  246261           38
+           -9005.226  963053           43
+           -9005.226  73576            213
+           -9005.226  443442           380
+           -9005.226  626891           32
+           -9005.226  471438           252
+           -9005.226  765392           382
+           -9005.226  399380           436
+           -9005.226  576726           280
+           -9005.226  369602           146
+           -9005.226  402224           91
+           -9005.226  499150           216
+           -9005.226  614535           449
+           -9005.226  468036           131
+           -9005.226  263268           165
+           -9005.226  789985           67
+           -9005.226  140442           500
+           -9005.226  319144           176
+           -9005.226  478421           311
+           -9005.226  748692           204
+           -9005.226  673496           218
+           -9005.226  377504           294
+           -9005.226  342019           301
+           -9005.226  268217           83
+           -9005.226  370466           41
+           -9005.226  89970            223
+           -9005.226  801065           393
+           -9005.226  153053           378
+           -9005.226  888905           444
+
+5 perturbed starting value run(s) did not converge or were rejected in the third stage.
+
+
+
+THE BEST LOGLIKELIHOOD VALUE HAS BEEN REPLICATED.  RERUN WITH AT LEAST TWICE THE
+RANDOM STARTS TO CHECK THAT THE BEST LOGLIKELIHOOD IS STILL OBTAINED AND REPLICATED.
+
+
+
+     THE MODEL ESTIMATION DID NOT TERMINATE NORMALLY DUE TO AN ERROR IN THE
+     COMPUTATION.  CHANGE YOUR MODEL AND/OR STARTING VALUES.
+
+
+
+
+
+
+MODEL RESULTS
+
+                    Estimate
+
+Latent Class 1
+
+ Means
+    CSLEEP            -0.180
+    CSPORT            -0.042
+    CSCREEN           -0.011
+
+ Variances
+    CSLEEP             0.454
+    CSPORT             0.285
+    CSCREEN            0.199
+
+Latent Class 2
+
+ Means
+    CSLEEP             1.434
+    CSPORT             0.334
+    CSCREEN            0.088
+
+ Variances
+    CSLEEP             0.454
+    CSPORT             0.285
+    CSCREEN            0.199
+
+Categorical Latent Variables
+
+ Means
+    C#1                2.075
+
+
+MODEL COMMAND WITH FINAL ESTIMATES USED AS STARTING VALUES
+
+     %OVERALL%
+
+     [ c#1*2.07474 ];
+
+     %C#1%
+
+     [ csleep*-0.18005 ];
+     [ csport*-0.04196 ];
+     [ cscreen*-0.01117 ];
+
+     csleep*0.45403 (4);
+     csport*0.28537 (5);
+     cscreen*0.19852 (6);
+
+     %C#2%
+
+     [ csleep*1.43448 ];
+     [ csport*0.33371 ];
+     [ cscreen*0.08797 ];
+
+     csleep*0.45403 (4);
+     csport*0.28537 (5);
+     cscreen*0.19852 (6);
+
+
+
+TECHNICAL 11 OUTPUT
+
+     Random Starts Specifications for the k-1 Class Analysis Model
+        Number of initial stage random starts                 500
+        Number of final stage optimizations                   100
+
+
+
+DIAGRAM INFORMATION
+
+  Mplus diagrams are currently not available for Mixture analysis.
+  No diagram output was produced.
+
+
+     Beginning Time:  15:36:48
+        Ending Time:  15:37:01
+       Elapsed Time:  00:00:13
+
+
+
+MUTHEN & MUTHEN
+3463 Stoner Ave.
+Los Angeles, CA  90066
+
+Tel: (310) 391-9971
+Fax: (310) 391-8971
+Web: www.StatModel.com
+Support: Support@StatModel.com
+
+Copyright (c) 1998-2019 Muthen & Muthen

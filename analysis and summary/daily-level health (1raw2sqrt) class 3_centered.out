@@ -1,0 +1,437 @@
+Mplus VERSION 8.4
+MUTHEN & MUTHEN
+06/15/2022   3:32 PM
+
+INPUT INSTRUCTIONS
+
+  data:
+  file is "calculation.csv";
+  variable:
+  names are id KG Class Age Gender
+  EducationMother EducationFather JobMother JobFather
+  SleepTotalTime SleepQuality SportTotalTime ScreenTotalTime
+  ER1 ER2 Day Weekend
+  sqrtSPORT lg10SPORT sqrtSCREEN lg10SCREEN
+  ER1_lag1 ER2_lag1
+  ;
+  missing are all (-999);
+  usevariables = cSleep cSport cScreen;
+  cluster = id;
+  class = c(3);
+
+  define:
+  cSleep=SleepTotalTime-9.533;
+  cSport=sqrtSPORT-1.017;
+  cScreen=sqrtSCREEN-0.669;
+
+  analysis:
+  type = complex mixture;
+  starts = 500 100;
+  lrtstarts 500 100 500 100;
+  lrtbootstrap = 100;
+  processors = 4;
+
+  output:tech11; tech14;
+
+
+
+*** WARNING in MODEL command
+  All variables are uncorrelated with all other variables within class.
+  Check that this is what is intended.
+*** WARNING in OUTPUT command
+  TECH14 option is not available for TYPE=MIXTURE COMPLEX.
+  Request for TECH14 is ignored.
+   2 WARNING(S) FOUND IN THE INPUT INSTRUCTIONS
+
+
+
+
+SUMMARY OF ANALYSIS
+
+Number of groups                                                 1
+Number of observations                                        3425
+
+Number of dependent variables                                    3
+Number of independent variables                                  0
+Number of continuous latent variables                            0
+Number of categorical latent variables                           1
+
+Observed dependent variables
+
+  Continuous
+   CSLEEP      CSPORT      CSCREEN
+
+Categorical latent variables
+   C
+
+Variables with special functions
+
+  Cluster variable      ID
+
+Estimator                                                      MLR
+Information matrix                                        OBSERVED
+Optimization Specifications for the Quasi-Newton Algorithm for
+Continuous Outcomes
+  Maximum number of iterations                                 100
+  Convergence criterion                                  0.100D-05
+Optimization Specifications for the EM Algorithm
+  Maximum number of iterations                                 500
+  Convergence criteria
+    Loglikelihood change                                 0.100D-06
+    Relative loglikelihood change                        0.100D-06
+    Derivative                                           0.100D-05
+Optimization Specifications for the M step of the EM Algorithm for
+Categorical Latent variables
+  Number of M step iterations                                    1
+  M step convergence criterion                           0.100D-05
+  Basis for M step termination                           ITERATION
+Optimization Specifications for the M step of the EM Algorithm for
+Censored, Binary or Ordered Categorical (Ordinal), Unordered
+Categorical (Nominal) and Count Outcomes
+  Number of M step iterations                                    1
+  M step convergence criterion                           0.100D-05
+  Basis for M step termination                           ITERATION
+  Maximum value for logit thresholds                            15
+  Minimum value for logit thresholds                           -15
+  Minimum expected cell size for chi-square              0.100D-01
+Maximum number of iterations for H1                           2000
+Convergence criterion for H1                             0.100D-03
+Optimization algorithm                                         EMA
+Random Starts Specifications
+  Number of initial stage random starts                        500
+  Number of final stage optimizations                          100
+  Number of initial stage iterations                            10
+  Initial stage convergence criterion                    0.100D+01
+  Random starts scale                                    0.500D+01
+  Random seed for generating random starts                       0
+
+Input data file(s)
+  calculation.csv
+Input data format  FREE
+
+
+SUMMARY OF DATA
+
+     Number of missing data patterns             2
+     Number of y missing data patterns           2
+     Number of u missing data patterns           0
+     Number of clusters                        275
+
+
+
+COVARIANCE COVERAGE OF DATA
+
+Minimum covariance coverage value   0.100
+
+
+     PROPORTION OF DATA PRESENT FOR Y
+
+
+           Covariance Coverage
+              CSLEEP        CSPORT        CSCREEN
+              ________      ________      ________
+ CSLEEP         0.999
+ CSPORT         0.999         1.000
+ CSCREEN        0.999         1.000         1.000
+
+
+
+UNIVARIATE SAMPLE STATISTICS
+
+
+     UNIVARIATE HIGHER-ORDER MOMENT DESCRIPTIVE STATISTICS
+
+         Variable/         Mean/     Skewness/   Minimum/ % with                Percentiles
+        Sample Size      Variance    Kurtosis    Maximum  Min/Max      20%/60%    40%/80%    Median
+
+     CSLEEP                0.000       0.875      -3.283    0.03%      -0.700     -0.283     -0.033
+            3421.000       0.712       2.303       5.467    0.03%       0.134      0.550
+     CSPORT                0.000      -0.024      -1.017   11.74%      -0.307     -0.017     -0.017
+            3425.000       0.299       0.016       1.433    1.17%       0.063      0.393
+     CSCREEN               0.000      -0.052      -0.669   22.25%      -0.669     -0.089      0.041
+            3425.000       0.199      -0.635       1.061    1.55%       0.041      0.331
+
+RANDOM STARTS RESULTS RANKED FROM THE BEST TO THE WORST LOGLIKELIHOOD VALUES
+
+Final stage loglikelihood values at local maxima, seeds, and initial stage start numbers:
+
+           -8668.313  903369           134
+           -8668.313  568859           49
+           -8668.313  617243           237
+           -8668.313  484687           306
+           -8668.313  991329           182
+           -8668.313  535063           329
+           -8668.313  625191           350
+           -8668.313  754100           56
+           -8911.622  529496           343
+           -8911.622  82357            339
+           -8919.544  50887            389
+           -8919.544  475420           71
+           -8919.544  665121           417
+           -8919.544  609089           241
+           -8919.544  636396           168
+           -8919.544  350608           334
+           -8919.544  30098            209
+           -8919.544  407108           366
+           -8919.544  329127           185
+           -8919.544  900268           327
+           -8919.544  455617           242
+           -8919.544  55115            408
+           -8919.544  551639           55
+           -8919.544  514326           325
+           -8927.369  654136           167
+           -8927.369  595153           230
+           -8927.369  518828           432
+           -8927.369  997222           229
+           -8927.369  27071            15
+           -8927.369  76451            211
+           -8927.369  488125           368
+           -8927.369  930872           277
+           -8927.369  502532           445
+           -8927.369  281462           285
+           -8927.369  777045           377
+           -8927.369  399380           436
+           -8927.369  364676           27
+           -8927.369  46437            153
+           -8927.369  22362            365
+           -8927.369  485483           498
+           -8927.369  190339           102
+           -8927.369  596257           405
+           -8927.369  801717           364
+           -8927.369  836066           372
+           -8927.369  195763           358
+           -8927.369  370466           41
+           -8927.369  319144           176
+           -8927.369  714997           399
+           -8927.369  569131           26
+           -8927.369  440841           118
+           -8927.369  354624           448
+           -8927.369  292884           103
+           -8927.369  399508           415
+           -8927.369  694303           282
+           -8927.369  443442           380
+           -8927.369  813779           92
+           -8927.369  824126           287
+           -8927.369  686482           215
+           -8927.369  802682           419
+           -8927.369  863691           481
+           -8927.369  887580           493
+           -8927.369  57226            208
+           -8927.369  576596           99
+           -8927.369  772131           407
+           -8927.369  393232           152
+           -8927.369  76974            16
+           -8927.369  471438           252
+           -8927.369  749453           33
+           -8927.369  848890           95
+           -8927.369  107446           12
+           -8927.369  1548             384
+           -8927.369  284109           82
+           -8927.369  887676           22
+           -8927.369  673496           218
+           -8927.369  417035           149
+           -8927.369  275475           413
+           -8927.369  637345           19
+           -8927.369  608496           4
+           -8927.369  49221            254
+           -8927.369  791285           416
+           -8927.369  499150           216
+           -8927.369  404426           344
+           -8927.369  988761           475
+           -8927.369  765392           382
+           -8927.369  73576            213
+           -8927.369  521575           313
+           -8927.369  252949           487
+           -8927.369  576726           280
+           -8927.369  85734            411
+
+11 perturbed starting value run(s) did not converge or were rejected in the third stage.
+
+
+
+THE BEST LOGLIKELIHOOD VALUE HAS BEEN REPLICATED.  RERUN WITH AT LEAST TWICE THE
+RANDOM STARTS TO CHECK THAT THE BEST LOGLIKELIHOOD IS STILL OBTAINED AND REPLICATED.
+
+
+THE MODEL ESTIMATION TERMINATED NORMALLY
+
+
+
+MODEL FIT INFORMATION
+
+Number of Free Parameters                       14
+
+Loglikelihood
+
+          H0 Value                       -8668.313
+          H0 Scaling Correction Factor      4.0107
+            for MLR
+
+Information Criteria
+
+          Akaike (AIC)                   17364.626
+          Bayesian (BIC)                 17450.570
+          Sample-Size Adjusted BIC       17406.085
+            (n* = (n + 2) / 24)
+
+
+
+FINAL CLASS COUNTS AND PROPORTIONS FOR THE LATENT CLASSES
+BASED ON THE ESTIMATED MODEL
+
+    Latent
+   Classes
+
+       1       2147.96624          0.62714
+       2        823.96395          0.24057
+       3        453.06981          0.13228
+
+
+FINAL CLASS COUNTS AND PROPORTIONS FOR THE LATENT CLASSES
+BASED ON ESTIMATED POSTERIOR PROBABILITIES
+
+    Latent
+   Classes
+
+       1       2147.96624          0.62714
+       2        823.96395          0.24057
+       3        453.06981          0.13228
+
+
+FINAL CLASS COUNTS AND PROPORTIONS FOR THE LATENT CLASSES
+BASED ON THEIR MOST LIKELY LATENT CLASS MEMBERSHIP
+
+Class Counts and Proportions
+
+    Latent
+   Classes
+
+       1             2197          0.64146
+       2              791          0.23095
+       3              437          0.12759
+
+
+CLASSIFICATION QUALITY
+
+     Entropy                         0.899
+
+
+Classification Probabilities for the Most Likely Latent Class Membership (Column)
+by Latent Class (Row)
+
+           1        2        3
+
+    1   0.981    0.002    0.017
+    2   0.045    0.955    0.000
+    3   0.114    0.000    0.886
+
+
+Logits for the Classification Probabilities for the Most Likely Latent Class Membership (Column)
+by Latent Class (Row)
+
+              1        2        3
+
+    1      4.083   -2.069    0.000
+    2     10.724   13.769    0.000
+    3     -2.052  -13.695    0.000
+
+
+MODEL RESULTS
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+Latent Class 1
+
+ Means
+    CSLEEP            -0.011      0.036     -0.314      0.754
+    CSPORT            -0.002      0.023     -0.101      0.919
+    CSCREEN            0.100      0.012      8.135      0.000
+
+ Variances
+    CSLEEP             0.711      0.036     19.484      0.000
+    CSPORT             0.294      0.014     21.101      0.000
+    CSCREEN            0.031      0.002     19.542      0.000
+
+Latent Class 2
+
+ Means
+    CSLEEP            -0.022      0.049     -0.460      0.646
+    CSPORT            -0.084      0.038     -2.233      0.026
+    CSCREEN           -0.641      0.005   -119.107      0.000
+
+ Variances
+    CSLEEP             0.711      0.036     19.484      0.000
+    CSPORT             0.294      0.014     21.101      0.000
+    CSCREEN            0.031      0.002     19.542      0.000
+
+Latent Class 3
+
+ Means
+    CSLEEP             0.094      0.082      1.139      0.255
+    CSPORT             0.164      0.059      2.772      0.006
+    CSCREEN            0.690      0.028     24.341      0.000
+
+ Variances
+    CSLEEP             0.711      0.036     19.484      0.000
+    CSPORT             0.294      0.014     21.101      0.000
+    CSCREEN            0.031      0.002     19.542      0.000
+
+Categorical Latent Variables
+
+ Means
+    C#1                1.556      0.125     12.494      0.000
+    C#2                0.598      0.141      4.236      0.000
+
+
+QUALITY OF NUMERICAL RESULTS
+
+     Condition Number for the Information Matrix              0.133E-04
+       (ratio of smallest to largest eigenvalue)
+
+
+TECHNICAL 11 OUTPUT
+
+     Random Starts Specifications for the k-1 Class Analysis Model
+        Number of initial stage random starts                 500
+        Number of final stage optimizations                   100
+
+
+
+     VUONG-LO-MENDELL-RUBIN LIKELIHOOD RATIO TEST FOR 2 (H0) VERSUS 3 CLASSES
+
+          H0 Loglikelihood Value                        -9005.226
+          2 Times the Loglikelihood Difference            673.826
+          Difference in the Number of Parameters                4
+          Mean                                             70.288
+          Standard Deviation                              162.623
+          P-Value                                          0.0015
+
+     LO-MENDELL-RUBIN ADJUSTED LRT TEST
+
+          Value                                           653.745
+          P-Value                                          0.0018
+
+
+DIAGRAM INFORMATION
+
+  Mplus diagrams are currently not available for Mixture analysis.
+  No diagram output was produced.
+
+
+     Beginning Time:  15:32:44
+        Ending Time:  15:33:42
+       Elapsed Time:  00:00:58
+
+
+
+MUTHEN & MUTHEN
+3463 Stoner Ave.
+Los Angeles, CA  90066
+
+Tel: (310) 391-9971
+Fax: (310) 391-8971
+Web: www.StatModel.com
+Support: Support@StatModel.com
+
+Copyright (c) 1998-2019 Muthen & Muthen

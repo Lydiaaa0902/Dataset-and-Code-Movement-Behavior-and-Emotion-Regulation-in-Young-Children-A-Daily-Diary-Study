@@ -1,0 +1,564 @@
+Mplus VERSION 8.4
+MUTHEN & MUTHEN
+06/16/2022  10:11 AM
+
+INPUT INSTRUCTIONS
+
+  data:
+  file is "calculation.csv";
+  variable:
+  names are id KG Class Age Gender
+  EducationMother EducationFather JobMother JobFather
+  SleepTotalTime SleepQuality SportTotalTime ScreenTotalTime
+  ER1 ER2 Day Weekend
+  sqrtSPORT lg10SPORT sqrtSCREEN lg10SCREEN
+  ER1_lag1 ER2_lag1
+  ;
+  missing are all (-999);
+  usevariables = SleepTotalTime sqrtSPORT sqrtSCREEN Gender;
+  cluster = id;
+  class = c(4);
+  analysis:
+  type = complex mixture;
+  starts = 1000 100;
+  lrtstarts 1000 100 1000 100;
+  lrtbootstrap = 100;
+  processors = 4;
+
+  model:
+  %overall%
+  c on Gender;
+
+  output:tech11; tech14;
+
+
+
+*** WARNING in VARIABLE command
+  Note that only the first 8 characters of variable names are used in the output.
+  Shorten variable names to avoid any confusion.
+*** WARNING in MODEL command
+  Variable is uncorrelated with all other variables within class:  SLEEPTOTALTIME
+*** WARNING in MODEL command
+  Variable is uncorrelated with all other variables within class:  SQRTSPORT
+*** WARNING in MODEL command
+  Variable is uncorrelated with all other variables within class:  SQRTSCREEN
+*** WARNING in MODEL command
+  At least one variable is uncorrelated with all other variables within class.
+  Check that this is what is intended.
+*** WARNING in OUTPUT command
+  TECH14 option is not available for TYPE=MIXTURE COMPLEX.
+  Request for TECH14 is ignored.
+*** WARNING
+  Data set contains cases with missing on x-variables.
+  These cases were not included in the analysis.
+  Number of cases with missing on x-variables:  71
+   7 WARNING(S) FOUND IN THE INPUT INSTRUCTIONS
+
+
+
+
+SUMMARY OF ANALYSIS
+
+Number of groups                                                 1
+Number of observations                                        3354
+
+Number of dependent variables                                    3
+Number of independent variables                                  1
+Number of continuous latent variables                            0
+Number of categorical latent variables                           1
+
+Observed dependent variables
+
+  Continuous
+   SLEEPTOTAL  SQRTSPORT   SQRTSCREEN
+
+Observed independent variables
+   GENDER
+
+Categorical latent variables
+   C
+
+Variables with special functions
+
+  Cluster variable      ID
+
+Estimator                                                      MLR
+Information matrix                                        OBSERVED
+Optimization Specifications for the Quasi-Newton Algorithm for
+Continuous Outcomes
+  Maximum number of iterations                                 100
+  Convergence criterion                                  0.100D-05
+Optimization Specifications for the EM Algorithm
+  Maximum number of iterations                                 500
+  Convergence criteria
+    Loglikelihood change                                 0.100D-06
+    Relative loglikelihood change                        0.100D-06
+    Derivative                                           0.100D-05
+Optimization Specifications for the M step of the EM Algorithm for
+Categorical Latent variables
+  Number of M step iterations                                    1
+  M step convergence criterion                           0.100D-05
+  Basis for M step termination                           ITERATION
+Optimization Specifications for the M step of the EM Algorithm for
+Censored, Binary or Ordered Categorical (Ordinal), Unordered
+Categorical (Nominal) and Count Outcomes
+  Number of M step iterations                                    1
+  M step convergence criterion                           0.100D-05
+  Basis for M step termination                           ITERATION
+  Maximum value for logit thresholds                            15
+  Minimum value for logit thresholds                           -15
+  Minimum expected cell size for chi-square              0.100D-01
+Maximum number of iterations for H1                           2000
+Convergence criterion for H1                             0.100D-03
+Optimization algorithm                                         EMA
+Random Starts Specifications
+  Number of initial stage random starts                       1000
+  Number of final stage optimizations                          100
+  Number of initial stage iterations                            10
+  Initial stage convergence criterion                    0.100D+01
+  Random starts scale                                    0.500D+01
+  Random seed for generating random starts                       0
+
+Input data file(s)
+  calculation.csv
+Input data format  FREE
+
+
+SUMMARY OF DATA
+
+     Number of missing data patterns             2
+     Number of y missing data patterns           2
+     Number of u missing data patterns           0
+     Number of clusters                        263
+
+
+
+COVARIANCE COVERAGE OF DATA
+
+Minimum covariance coverage value   0.100
+
+
+     PROPORTION OF DATA PRESENT FOR Y
+
+
+           Covariance Coverage
+              SLEEPTOT      SQRTSPOR      SQRTSCRE      GENDER
+              ________      ________      ________      ________
+ SLEEPTOT       0.999
+ SQRTSPOR       0.999         1.000
+ SQRTSCRE       0.999         1.000         1.000
+ GENDER         0.999         1.000         1.000         1.000
+
+
+
+UNIVARIATE SAMPLE STATISTICS
+
+
+     UNIVARIATE HIGHER-ORDER MOMENT DESCRIPTIVE STATISTICS
+
+         Variable/         Mean/     Skewness/   Minimum/ % with                Percentiles
+        Sample Size      Variance    Kurtosis    Maximum  Min/Max      20%/60%    40%/80%    Median
+
+     SLEEPTOTALTIME        9.535       0.878       6.250    0.03%       8.833      9.250      9.500
+            3350.000       0.719       2.289      15.000    0.03%       9.667     10.083
+     SQRTSPORT             1.019      -0.025       0.000   11.72%       0.710      1.000      1.000
+            3354.000       0.301       0.011       2.450    1.19%       1.080      1.410
+     SQRTSCREEN            0.669      -0.049       0.000   22.36%       0.000      0.580      0.710
+            3354.000       0.201      -0.641       1.730    1.58%       0.710      1.000
+     GENDER                1.447       0.213       1.000   55.31%       1.000      1.000      1.000
+            3354.000       0.247      -1.954       2.000   44.69%       2.000      2.000
+
+RANDOM STARTS RESULTS RANKED FROM THE BEST TO THE WORST LOGLIKELIHOOD VALUES
+
+Final stage loglikelihood values at local maxima, seeds, and initial stage start numbers:
+
+           -8046.346  679615           942
+           -8046.346  152496           123
+           -8046.346  710445           792
+           -8424.069  209031           632
+           -8424.069  462228           298
+           -8424.069  724087           925
+           -8424.069  535303           923
+           -8424.069  12477            155
+           -8424.069  475420           71
+           -8424.069  650354           577
+           -8424.069  100874           108
+           -8424.069  383979           603
+           -8424.069  903633           553
+           -8424.069  88437            761
+           -8424.069  423661           875
+           -8424.069  669634           335
+           -8424.069  634782           979
+           -8424.069  436460           89
+           -8424.069  704798           530
+           -8424.069  279850           555
+           -8424.069  76337            76
+           -8424.069  798839           312
+           -8424.069  602032           648
+           -8424.069  153053           378
+           -8424.069  638611           524
+           -8478.242  294669           501
+           -8478.242  712702           684
+           -8478.242  265218           924
+           -8478.242  414284           158
+           -8561.417  471040           403
+           -8643.132  180889           920
+           -8643.132  871851           257
+           -8707.940  848331           137
+           -8707.940  1548             384
+           -8707.940  715561           125
+           -8707.940  130011           587
+           -8707.940  459221           652
+           -8707.940  616917           261
+           -8707.940  350608           334
+           -8707.940  264935           281
+           -8707.940  641794           591
+           -8707.940  502532           445
+           -8707.940  17359            227
+           -8707.940  724519           333
+           -8707.940  863691           481
+           -8707.940  125727           899
+           -8707.940  137377           397
+           -8707.940  317868           740
+           -8707.940  440395           917
+           -8707.940  621542           375
+           -8707.940  915642           40
+           -8707.940  65651            214
+           -8707.940  147440           514
+           -8707.940  602797           336
+           -8707.940  685657           69
+           -8707.940  331681           549
+           -8742.446  741888           138
+           -8742.446  549244           756
+           -8742.446  505244           582
+           -8742.446  547702           767
+           -8742.446  57226            208
+           -8742.446  415502           194
+
+38 perturbed starting value run(s) did not converge or were rejected in the third stage.
+
+
+
+THE BEST LOGLIKELIHOOD VALUE HAS BEEN REPLICATED.  RERUN WITH AT LEAST TWICE THE
+RANDOM STARTS TO CHECK THAT THE BEST LOGLIKELIHOOD IS STILL OBTAINED AND REPLICATED.
+
+
+THE MODEL ESTIMATION TERMINATED NORMALLY
+
+
+
+MODEL FIT INFORMATION
+
+Number of Free Parameters                       21
+
+Loglikelihood
+
+          H0 Value                       -8046.346
+          H0 Scaling Correction Factor      4.0780
+            for MLR
+
+Information Criteria
+
+          Akaike (AIC)                   16134.692
+          Bayesian (BIC)                 16263.168
+          Sample-Size Adjusted BIC       16196.441
+            (n* = (n + 2) / 24)
+
+
+
+FINAL CLASS COUNTS AND PROPORTIONS FOR THE LATENT CLASSES
+BASED ON THE ESTIMATED MODEL
+
+    Latent
+   Classes
+
+       1        774.62640          0.23096
+       2       1385.86314          0.41320
+       3        897.55590          0.26761
+       4        295.95455          0.08824
+
+
+FINAL CLASS COUNTS AND PROPORTIONS FOR THE LATENT CLASSES
+BASED ON ESTIMATED POSTERIOR PROBABILITIES
+
+    Latent
+   Classes
+
+       1        774.62640          0.23096
+       2       1385.86314          0.41320
+       3        897.55590          0.26761
+       4        295.95455          0.08824
+
+
+FINAL CLASS COUNTS AND PROPORTIONS FOR THE LATENT CLASSES
+BASED ON THEIR MOST LIKELY LATENT CLASS MEMBERSHIP
+
+Class Counts and Proportions
+
+    Latent
+   Classes
+
+       1              778          0.23196
+       2             1422          0.42397
+       3              870          0.25939
+       4              284          0.08468
+
+
+CLASSIFICATION QUALITY
+
+     Entropy                         0.947
+
+
+Classification Probabilities for the Most Likely Latent Class Membership (Column)
+by Latent Class (Row)
+
+           1        2        3        4
+
+    1   0.999    0.001    0.000    0.000
+    2   0.003    0.986    0.011    0.000
+    3   0.000    0.060    0.936    0.004
+    4   0.000    0.000    0.051    0.949
+
+
+Logits for the Classification Probabilities for the Most Likely Latent Class Membership (Column)
+by Latent Class (Row)
+
+              1        2        3        4
+
+    1     13.814    7.083    0.000    0.000
+    2      8.039   13.802    9.264    0.000
+    3     -8.188    2.819    5.562    0.000
+    4    -13.763  -13.763   -2.917    0.000
+
+
+MODEL RESULTS
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+Latent Class 1
+
+ Means
+    SLEEPTOTAL         9.511      0.049    194.073      0.000
+    SQRTSPORT          0.935      0.038     24.402      0.000
+    SQRTSCREEN         0.009      0.003      2.984      0.003
+
+ Variances
+    SLEEPTOTAL         0.712      0.037     19.410      0.000
+    SQRTSPORT          0.295      0.014     20.873      0.000
+    SQRTSCREEN         0.011      0.001     15.535      0.000
+
+Latent Class 2
+
+ Means
+    SLEEPTOTAL         9.457      0.042    224.717      0.000
+    SQRTSPORT          0.989      0.027     36.017      0.000
+    SQRTSCREEN         0.641      0.007     88.656      0.000
+
+ Variances
+    SLEEPTOTAL         0.712      0.037     19.410      0.000
+    SQRTSPORT          0.295      0.014     20.873      0.000
+    SQRTSCREEN         0.011      0.001     15.535      0.000
+
+Latent Class 3
+
+ Means
+    SLEEPTOTAL         9.645      0.051    190.191      0.000
+    SQRTSPORT          1.081      0.031     34.377      0.000
+    SQRTSCREEN         1.018      0.006    164.064      0.000
+
+ Variances
+    SLEEPTOTAL         0.712      0.037     19.410      0.000
+    SQRTSPORT          0.295      0.014     20.873      0.000
+    SQRTSCREEN         0.011      0.001     15.535      0.000
+
+Latent Class 4
+
+ Means
+    SLEEPTOTAL         9.633      0.089    108.187      0.000
+    SQRTSPORT          1.188      0.066     17.888      0.000
+    SQRTSCREEN         1.469      0.017     85.554      0.000
+
+ Variances
+    SLEEPTOTAL         0.712      0.037     19.410      0.000
+    SQRTSPORT          0.295      0.014     20.873      0.000
+    SQRTSCREEN         0.011      0.001     15.535      0.000
+
+Categorical Latent Variables
+
+ C#1        ON
+    GENDER             0.291      0.336      0.868      0.385
+
+ C#2        ON
+    GENDER             0.402      0.330      1.218      0.223
+
+ C#3        ON
+    GENDER             0.198      0.299      0.664      0.507
+
+ Intercepts
+    C#1                0.551      0.502      1.097      0.273
+    C#2                0.970      0.499      1.943      0.052
+    C#3                0.832      0.450      1.849      0.064
+
+
+LOGISTIC REGRESSION ODDS RATIO RESULTS
+
+                                         (Est. - 1) Two-Tailed
+                    Estimate       S.E.     / S.E.    P-Value
+
+Categorical Latent Variables
+
+ C#1      ON
+    GENDER             1.338      0.449      0.753      0.451
+
+ C#2      ON
+    GENDER             1.495      0.494      1.003      0.316
+
+ C#3      ON
+    GENDER             1.219      0.364      0.602      0.547
+
+
+ALTERNATIVE PARAMETERIZATIONS FOR THE CATEGORICAL LATENT VARIABLE REGRESSION
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+Parameterization using Reference Class 1
+
+ C#2      ON
+    GENDER             0.111      0.208      0.533      0.594
+
+ C#3      ON
+    GENDER            -0.093      0.225     -0.414      0.679
+
+ C#4      ON
+    GENDER            -0.291      0.336     -0.868      0.385
+
+ Intercepts
+    C#2                0.419      0.315      1.333      0.183
+    C#3                0.281      0.338      0.831      0.406
+    C#4               -0.551      0.502     -1.097      0.273
+
+Parameterization using Reference Class 2
+
+ C#1      ON
+    GENDER            -0.111      0.208     -0.533      0.594
+
+ C#3      ON
+    GENDER            -0.204      0.213     -0.957      0.339
+
+ C#4      ON
+    GENDER            -0.402      0.330     -1.218      0.223
+
+ Intercepts
+    C#1               -0.419      0.315     -1.333      0.183
+    C#3               -0.138      0.322     -0.430      0.668
+    C#4               -0.970      0.499     -1.943      0.052
+
+Parameterization using Reference Class 3
+
+ C#1      ON
+    GENDER             0.093      0.225      0.414      0.679
+
+ C#2      ON
+    GENDER             0.204      0.213      0.957      0.339
+
+ C#4      ON
+    GENDER            -0.198      0.299     -0.664      0.507
+
+ Intercepts
+    C#1               -0.281      0.338     -0.831      0.406
+    C#2                0.138      0.322      0.430      0.668
+    C#4               -0.832      0.450     -1.849      0.064
+
+
+ODDS RATIO FOR THE ALTERNATIVE PARAMETERIZATIONS FOR THE CATEGORICAL LATENT VARIABLE REGRESSION
+
+                                         (Est. - 1) Two-Tailed
+                    Estimate       S.E.     / S.E.    P-Value
+
+Parameterization using Reference Class 1
+
+ C#2      ON
+    GENDER             1.117      0.233      0.505      0.614
+
+ C#3      ON
+    GENDER             0.911      0.205     -0.434      0.664
+
+ C#4      ON
+    GENDER             0.747      0.251     -1.008      0.313
+
+Parameterization using Reference Class 2
+
+ C#1      ON
+    GENDER             0.895      0.186     -0.564      0.573
+
+ C#3      ON
+    GENDER             0.815      0.174     -1.061      0.289
+
+ C#4      ON
+    GENDER             0.669      0.221     -1.500      0.134
+
+Parameterization using Reference Class 3
+
+ C#1      ON
+    GENDER             1.098      0.247      0.395      0.693
+
+ C#2      ON
+    GENDER             1.226      0.262      0.865      0.387
+
+ C#4      ON
+    GENDER             0.820      0.245     -0.734      0.463
+
+
+QUALITY OF NUMERICAL RESULTS
+
+     Condition Number for the Information Matrix              0.538E-06
+       (ratio of smallest to largest eigenvalue)
+
+
+TECHNICAL 11 OUTPUT
+
+     Random Starts Specifications for the k-1 Class Analysis Model
+        Number of initial stage random starts                1000
+        Number of final stage optimizations                   100
+
+
+
+     VUONG-LO-MENDELL-RUBIN LIKELIHOOD RATIO TEST FOR 3 (H0) VERSUS 4 CLASSES
+
+          H0 Loglikelihood Value                        -8511.728
+          2 Times the Loglikelihood Difference            930.765
+          Difference in the Number of Parameters                5
+          Mean                                            117.875
+          Standard Deviation                              132.791
+          P-Value                                          0.0005
+
+     LO-MENDELL-RUBIN ADJUSTED LRT TEST
+
+          Value                                           908.385
+          P-Value                                          0.0006
+
+
+DIAGRAM INFORMATION
+
+  Mplus diagrams are currently not available for Mixture analysis.
+  No diagram output was produced.
+
+
+     Beginning Time:  10:11:16
+        Ending Time:  10:12:49
+       Elapsed Time:  00:01:33
+
+
+
+MUTHEN & MUTHEN
+3463 Stoner Ave.
+Los Angeles, CA  90066
+
+Tel: (310) 391-9971
+Fax: (310) 391-8971
+Web: www.StatModel.com
+Support: Support@StatModel.com
+
+Copyright (c) 1998-2019 Muthen & Muthen
